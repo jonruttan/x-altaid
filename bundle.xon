@@ -9,7 +9,7 @@
 (requires-release "v0.64.0")
 
 ; The 8080 the machine is built on.
-(requires-bundle "cpu" "v0.1.0" "jonruttan/x-lib-cpu")
+(requires-bundle "cpu" "v0.2.0" "jonruttan/x-lib-cpu")
 
 ; The panel and the terminal's text are drawn with: Roboto Mono by gfx's Face,
 ; from v0.2.0.
