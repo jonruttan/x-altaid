@@ -14,9 +14,11 @@ does nothing without one.
   input and output when they are a pipe or a file.
 - **The front panel** is a window with `-w`: SDL's, or a browser tab's
   where there is no SDL3 or with `-W`, whose address is printed. The lamps
-  follow the ROM's scan; a key is pressed by clicking its cap, or from the
-  keyboard with 1 to 8 for D0 to D7, `r` for RUN, `m` for MODE and `n` for
-  NEXT.
+  follow the ROM's scan; a key is pressed by clicking its cap.
+- **A terminal** on the serial line is under the panel in the window: 24
+  rows of 80 columns, read as a VT100 reads them. Typing in the window
+  goes to the machine, as at the terminal it was started from, which still
+  works and shows the same text.
 
 ## Options
 
@@ -26,8 +28,8 @@ does nothing without one.
 | `-b`, `--baud RATE` | The serial line's rate | 9600 |
 | `-T`, `--run-ms MS` | Stop after this much of the machine's time | none |
 | `-z`, `--turbo` | Run as fast as the host does | the machine's own speed |
-| `-w`, `--window` | The front panel in a window | no window |
-| `-W`, `--web` | The front panel in a browser tab | |
+| `-w`, `--window` | The front panel and a terminal in a window | no window |
+| `-W`, `--web` | The front panel and a terminal in a browser tab | |
 | `-L`, `--listen ADDRESS` | The address the page listens on | 127.0.0.1 |
 | `-H`, `--hold MS` | How long a pressed key is held | 300 |
 | `-t`, `--trace FILE` | A line for each instruction | no trace |
@@ -37,7 +39,8 @@ does nothing without one.
 ## The console
 
 A terminal is put in raw mode, so every key goes to the machine as typed.
-Ctrl-P takes the next key as a command, from a terminal or in piped input:
+Ctrl-P takes the next key as a command, from a terminal, in piped input or in
+the window:
 
 | | |
 | --- | --- |
@@ -91,7 +94,7 @@ bytes long.
 
     make install     # into <share>/bundles/altaid, where `x -l` looks
 
-It needs the bundles `cpu` and `gfx` installed beside it.
+It needs the bundles `cpu`, `gfx` and `vt` (x-lib-vt) installed beside it.
 
 ## Licence
 

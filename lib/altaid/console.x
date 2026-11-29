@@ -43,12 +43,13 @@
 
 (def console-terminal? (fn (_ c) (not (null? (Vector ref 0 c)))))
 
-; What the machine has sent, written out.
+; What the machine has sent, written out: the bytes, a list.
 (def console-drain!
   (fn (_ m)
     ((fn (_ out)
        (unless (null? out)
-         (Sys fd-write 1 (Str8 join "" (List map (fn (_ b) (Str8 str (int->char b))) out)))))
+         (Sys fd-write 1 (Str8 join "" (List map (fn (_ b) (Str8 str (int->char b))) out))))
+       out)
      (machine-take! m))))
 
 ; The command B after a Ctrl-P, the keys held for HOLD states: quit, or

@@ -12,4 +12,7 @@
 (requires-bundle "cpu")
 (requires-bundle "gfx" "v0.1.0" "jonruttan/x-lib-gfx")
 
+; The terminal in the window: what the machine sends, read as a VT100 reads it.
+(requires-bundle "vt" "v0.1.0" "jonruttan/x-lib-vt")
+
 (entry run)

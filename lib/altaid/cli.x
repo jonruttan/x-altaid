@@ -18,7 +18,7 @@
 (import x/sys/gc)
 (import altaid/machine machine-make machine-rom machine-jit! machine-run! machine-step! machine-sending machine-tick machine-trace-line)
 (import altaid/console console-open console-close console-terminal? console-drain! console-feed!)
-(import altaid/window window-front window-open window-close window-turn!)
+(import altaid/window window-front window-open window-close window-feed! window-turn!)
 
 (def altaid-version "0.1.0")
 
@@ -29,8 +29,8 @@
           (Opts arg "-b" "--baud" "RATE" "The serial line's rate (9600)")
           (Opts arg "-T" "--run-ms" "MS" "Stop after this much of the machine's time, in thousandths of a second")
           (Opts flag "-z" "--turbo" "Run as fast as the host does, not at the machine's own speed")
-          (Opts flag "-w" "--window" "Show the front panel in a window: SDL's, or a browser tab's where there is no SDL3")
-          (Opts flag "-W" "--web" "Show the front panel in a browser tab; the page's address is printed")
+          (Opts flag "-w" "--window" "Show the front panel and a terminal on the serial line in a window: SDL's, or a browser tab's where there is no SDL3")
+          (Opts flag "-W" "--web" "Show the front panel and the terminal in a browser tab; the page's address is printed")
           (Opts arg "-L" "--listen" "ADDRESS" "The address the page listens on, a dotted quad (127.0.0.1)")
           (Opts arg "-H" "--hold" "MS" "How long a pressed key is held, in thousandths of a second (300)")
           (Opts arg "-t" "--trace" "FILE" "Write a line for each instruction: the clock, the opcode and the registers")
@@ -110,7 +110,7 @@
          ((if forever #f (if (null? stop) (> idle 100) #f)) 0)
          (#t
            (do (machine-run! m ((fn (_ to) (if (null? stop) to (if (< stop to) stop to))) (+ t slice)))
-               (console-drain! m)
+               ((fn (_ out) (unless (null? win) (window-feed! win out))) (console-drain! m))
                ; x collects only when asked.
                (when (= (& n 63) 0) (Heap collect))
                (unless turbo
