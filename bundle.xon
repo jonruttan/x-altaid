@@ -1,0 +1,15 @@
+; bundle.xon -- what this bundle is.
+
+(name "altaid")
+
+; Helium, plus exactly the libraries this bundle imports and nothing
+; ambient: files, the terminal, and for the panel a window.
+(dialect he)
+
+(requires-release "v0.64.0")
+
+; The 8080 the machine is built on, and what the panel is drawn with.
+(requires-bundle "cpu")
+(requires-bundle "gfx" "v0.1.0" "jonruttan/x-lib-gfx")
+
+(entry run)
