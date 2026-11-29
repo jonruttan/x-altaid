@@ -8,9 +8,12 @@
 
 (requires-release "v0.64.0")
 
-; The 8080 the machine is built on, and what the panel is drawn with.
+; The 8080 the machine is built on.
 (requires-bundle "cpu")
-(requires-bundle "gfx" "v0.1.0" "jonruttan/x-lib-gfx")
+
+; The panel and the terminal's text are drawn with: Roboto Mono by gfx's Face,
+; from v0.2.0.
+(requires-bundle "gfx" "v0.2.0" "jonruttan/x-lib-gfx")
 
 ; The terminal in the window: what the machine sends, read as a VT100 reads it.
 (requires-bundle "vt" "v0.1.0" "jonruttan/x-lib-vt")

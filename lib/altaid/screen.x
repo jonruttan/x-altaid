@@ -7,12 +7,12 @@
 ; @license MIT No Attribution (MIT-0)
 ;
 ; What the machine sends is read as a VT100 reads it, by x-lib-vt, into 24
-; rows of 80 columns, and drawn under the panel in gfx's stroke font (the
-; panel's labels'), drawn once at the start into a cell 8 pixels by 16 for
-; each printable character, then stamped a row at a time, only the rows
-; that changed and the rows the cursor left and came to.  At a size of 2
-; every measure doubles and the glyphs are drawn at twice the size, so
-; text is sharp on a high-density screen.
+; rows of 80 columns, and drawn under the panel: Roboto Mono, set once at
+; the start into a cell 8 pixels by 16 for each printable character, then
+; stamped a row at a time, only the rows that changed and the rows the
+; cursor left and came to.  At a size of 2 every measure doubles and the
+; glyphs are set at twice the size, so text is sharp on a high-density
+; screen.
 ;
 ; A key pressed in the window is the bytes a terminal sends for it: the
 ; character, shifted when Shift or Caps Lock is down, a control character
@@ -22,8 +22,7 @@
 (module altaid/screen)
 
 (import gfx/canvas)
-(import gfx/shape)
-(import gfx/font)
+(import gfx/face)
 (import vt/vt vt-make vt-feed! vt-row vt-cursor vt-cursor-shown? vt-cursor-keys?)
 (import x/type/vector)
 (import x/codec/bytes)
@@ -41,28 +40,24 @@
 
 ; --- the glyphs -------------------------------------------------------------
 
-; A font for Canvas text!: every printable character but the space, drawn
-; in gfx's stroke font at 1.5 pixels a grid unit times SIZE, its lines 1.25
-; pixels wide, each in a cell 8 x 16 times SIZE: the glyph, 4 units, a
-; pixel in from the left; its baseline 12 down, so a capital's 6 units
-; reach 3 from the top and a descender 15.
+; A font for Canvas text!: every printable character but the space, from
+; Roboto Mono at 13 pixels an em times SIZE, each cut to a cell 8 x 16
+; times SIZE with its baseline 12 times SIZE down.  At 13 pixels Roboto
+; Mono's advance is 7.8 pixels and its ascent 12, so the glyphs fit.
 (def %font
   (fn (_ size)
+    (def face (Face shipped "RobotoMono-Regular"))
     (def cw (int* 8 size))
     (def ch (int* 16 size))
-    (def unit (int* 384 size))
     (def all (Canvas make (int* cw 94) ch))
     (def index (first (Bytes zeros 256)))
     ((fn (self c)
        (when (int< c 127)
-         (do (def x0 (int* 256 (int+ (int* (int- c 33) cw) size)))
-             (def y0 (int* 256 (int* 12 size)))
-             (Shape strokes! all
-               (List map
-                 (fn (_ stroke)
-                   (pair #f (List map (fn (_ p) (pair (int+ x0 (int* (first p) unit)) (int- y0 (int* (rest p) unit)))) stroke)))
-                 (Font glyph c))
-               (int* 320 size) (list 255 255 255))
+         (do (def m (Face mask face (Str8 str (int->char c)) (int* 13 size)))
+             (def pic (first m))
+             (def sy (int- (List ref 2 m) (int* 12 size)))
+             (def h ((fn (_ left) (if (int< left ch) left ch)) (int- (first (rest pic)) sy)))
+             (Canvas copy! all (int* (int- c 33) cw) 0 pic (List ref 1 m) sy cw h)
              (ptr-set! (str->ptr index) c (int- c 32) 1)
              (self (int+ c 1)))))
      33)
