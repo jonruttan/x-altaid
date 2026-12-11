@@ -6,7 +6,7 @@
 ; ambient: files, the terminal, and for the panel a window.
 (dialect he)
 
-(requires-release "v0.68.0")
+(requires-release "v0.69.0")
 
 ; The 8080 the machine is built on.
 (requires-bundle "cpu" "v0.2.0" "jonruttan/x-lib-cpu")
