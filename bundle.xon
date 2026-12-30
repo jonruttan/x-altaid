@@ -13,9 +13,9 @@
 
 ; The panel and the terminal's text are drawn with: Roboto Mono by gfx's Face,
 ; from v0.2.0.
-(requires-bundle "gfx" "v0.2.0" "jonruttan/x-lib-gfx")
+(requires-bundle "gfx" "v0.3.0" "jonruttan/x-lib-gfx")
 
 ; The terminal in the window: what the machine sends, read as a VT100 reads it.
-(requires-bundle "vt" "v0.1.0" "jonruttan/x-lib-vt")
+(requires-bundle "vt" "v0.2.0" "jonruttan/x-lib-vt")
 
 (entry run)
