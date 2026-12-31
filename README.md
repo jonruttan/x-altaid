@@ -94,7 +94,8 @@ bytes long.
 
     make install     # into <share>/bundles/altaid, where `x -l` looks
 
-It needs the bundles `cpu`, `gfx` and `vt` (x-lib-vt) installed beside it.
+It needs the bundles `cpu`, `gfx`, `vt` (x-lib-vt) and `window`
+(x-lib-window) installed beside it.
 
 ## Licence
 

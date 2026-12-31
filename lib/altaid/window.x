@@ -22,8 +22,8 @@
 (module altaid/window)
 
 (import gfx/canvas)
-(import x/sys/sdl)
-(import x/sys/web)
+(import window/sdl)
+(import window/web)
 (import x/type/vector)
 (import altaid/machine machine-panel machine-press! machine-key-down? machine-tick machine-hz machine-send! machine-reset!)
 (import altaid/panel panel-make panel-draw! panel-key-at panel-width panel-height)
