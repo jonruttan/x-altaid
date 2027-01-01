@@ -19,6 +19,6 @@
 (requires-bundle "vt" "v0.2.0" "jonruttan/x-lib-vt")
 
 ; The window the panel is shown in: SDL's or a browser tab's.
-(requires-bundle "window" "v0.1.0" "jonruttan/x-lib-window")
+(requires-bundle "window" "v0.1.1" "jonruttan/x-lib-window")
 
 (entry run)
